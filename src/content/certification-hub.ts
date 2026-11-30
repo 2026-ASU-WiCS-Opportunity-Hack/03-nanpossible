@@ -75,77 +75,109 @@ export const certificationTracks: CertificationTrack[] = [
     level: "CALC",
     anchor: "calc",
     title: "Certified Action Learning Coach",
-    tagline: "The entry-level WIAL coaching credential.",
+    tagline: "Recognizes foundational Action Learning coaching competence.",
     summary:
-      "The Certified Action Learning Coach (CALC) is the first formal certification level in the WIAL model, open to graduates of WIAL programs who have completed all requirements. CALCs can be internal or external to an organization and are authorized to coach Action Learning on behalf of WIAL.",
+      "The Certified Action Learning Coach (CALC) certification recognizes foundational Action Learning coaching competence. The pathway includes a four-day certification program and a live coaching assessment. CALCs can be internal or external to an organization and are authorized to coach Action Learning on behalf of WIAL.",
     eligibility: [
       "Complete WIAL Foundations and/or the Foundations e-learning course.",
-      "Participate in the CALC Workshop.",
-      "Complete a minimum of 5 WIAL Talk scenarios.",
+      "No prior coaching experience is required.",
     ],
     requirements: [
-      "Lead or take part in a minimum of two 90-minute Action Learning sessions, with at least one reaching a solution.",
-      "Meet the full CALC requirement checklist reviewed by WIAL's certification committee.",
+      "Complete the four-day CALC certification program.",
+      "Pass a live coaching assessment.",
     ],
     progressionLabel:
-      "After earning CALC, build coaching hours and longer-term project experience before applying for PALC.",
+      "After earning CALC, build documented coaching hours before applying for PALC.",
   },
   {
     key: "palc",
     level: "PALC",
     anchor: "palc",
     title: "Professional Action Learning Coach",
-    tagline: "For CALCs with documented practice and project depth.",
+    tagline: "Recognizes advanced coaching competence.",
     summary:
-      "The Professional Action Learning Coach (PALC) certification recognizes CALCs who have built at least 100 hours of WIAL coaching experience and have led an Intro to Action Learning or Leading with Questions (LWQ) workshop observed by a MALC. PALCs have a stronger desire to coach Action Learning teams than to train other coaches.",
+      "The Professional Action Learning Coach (PALC) certification recognizes advanced coaching competence. Candidates complete a four-day certification program, document at least 100 coaching hours and pass a live coaching assessment.",
     eligibility: [
-      "Complete WIAL Foundations and/or the Foundations e-learning course, and the CALC Workshop.",
-      "Document a minimum of 100 hours of Action Learning experience, at least 50 of which are coaching hours.",
-      "Complete one long-term project spanning a minimum of 4 sessions over several weeks.",
+      "Hold a current CALC certification.",
+      "Document at least 100 coaching hours.",
     ],
     requirements: [
-      "Lead a Leading with Questions or Introduction to Action Learning session, observed as part of the certification process.",
-      "Complete the PALC requirements and application review.",
+      "Complete the four-day PALC certification program.",
+      "Pass a live coaching assessment.",
     ],
     progressionLabel:
-      "PALC is the bridge from coached participation to independently leading introductory Action Learning experiences.",
+      "After earning PALC, keep building coaching hours and work with an approved WIAL Mentor Coach toward MALC.",
   },
   {
     key: "malc",
     level: "MALC",
     anchor: "malc",
     title: "Master Action Learning Coach",
-    tagline: "The highest WIAL certification level and thought-leadership track.",
+    tagline: "The highest WIAL coaching certification.",
     summary:
-      "The Master Action Learning Coach (MALC) is the highest level in the WIAL hierarchy, open to PALCs with at least 500 hours of coaching experience who are published, have presented at regional or higher-level WIAL and non-WIAL forums, and are regular contributors to WIAL social media or newsletters.",
+      "The Master Action Learning Coach (MALC) certification recognizes Master-level coaching competence. Candidates document at least 500 coaching hours, complete at least 20 hours with an approved WIAL Mentor Coach, submit three recorded coaching sessions for independent assessment and pass the WIAL Master Coach Credentialing Examination.",
     eligibility: [
-      "Complete WIAL Foundations and/or the Foundations e-learning course, and the CALC Workshop.",
-      "Document a minimum of 500 hours of Action Learning experience.",
-      "Be published and actively presenting as a recognized Action Learning expert.",
+      "Hold a current PALC certification.",
+      "Document at least 500 coaching hours.",
+      "Complete at least 20 hours with an approved WIAL Mentor Coach.",
     ],
     requirements: [
-      "Lead a Leading with Questions or Introduction to Action Learning session, a Foundations program, and an Intensive CALC program.",
-      "Demonstrate ongoing publishing and presenting as part of the certification review.",
+      "Submit three recorded Action Learning coaching sessions for independent assessment.",
+      "Pass the WIAL Master Coach Credentialing Examination.",
     ],
     progressionLabel:
-      "MALC is the capstone path for senior coaches who also contribute as visible thought leaders in the wider Action Learning field.",
+      "MALC is the highest coaching certification. Exceptional contribution to the profession is recognized separately through the WIAL Global Fellow distinction.",
   },
 ];
 
 export const certificationProgression: CertificationProgressionStep[] = [
   {
     title: "CALC",
-    body: "Build core Action Learning coaching proficiency through Foundations, the CALC Workshop, WIAL Talk scenarios, and observed coaching sessions.",
+    body: "Complete a four-day certification program and a live coaching assessment. No prior coaching experience is required.",
   },
   {
     title: "PALC",
-    body: "Add at least 100 hours of documented coaching experience, a long-term project, and observed delivery of an introductory WIAL learning experience.",
+    body: "Complete a four-day certification program, document at least 100 coaching hours and pass a live coaching assessment.",
   },
   {
     title: "MALC",
-    body: "Combine 500+ hours of senior-level experience with publication, presenting, mentoring, and broad contribution to the WIAL method.",
+    body: "Document at least 500 coaching hours; complete at least 20 hours with an approved WIAL Mentor Coach; submit three recorded Action Learning coaching sessions for independent assessment; and pass the WIAL Master Coach Credentialing Examination.",
   },
 ];
+
+/**
+ * Professional qualifications and the honorary distinction from WIAL's approved
+ * credential framework (#179). They are not coaching certification levels, so
+ * they sit outside `certificationTracks`.
+ */
+export const certificationQualifications = {
+  id: "qualifications",
+  title: "Professional qualifications",
+  intro:
+    "Professional qualifications recognize competencies that support the development, delivery and quality assurance of the WIAL certification system.",
+  items: [
+    {
+      title: "WIAL Mentor Coach",
+      body: "Recognizes professionals qualified to mentor and support coaches throughout the CALC and PALC certification pathways.",
+    },
+    {
+      title: "WIAL Certified Trainer",
+      body: "Recognizes professionals qualified to deliver CALC and PALC certification programs and other WIAL learning programs through WIAL Affiliates.",
+    },
+  ],
+  deliveryNote:
+    "WIAL Certified Trainers deliver certification programs within the Affiliate structure. Coaching credentials recognize an individual's coaching competence; authority to deliver public certification programs belongs to WIAL Affiliates.",
+} as const;
+
+export const certificationFellow = {
+  id: "global-fellow",
+  eyebrow: "Honorary recognition",
+  title: "WIAL Global Fellow",
+  paragraphs: [
+    "WIAL Global Fellow is WIAL's highest honorary distinction. It is not a coaching certification or professional qualification.",
+    "The WIAL Global Board may award the distinction by invitation to individuals who have made exceptional and sustained contributions to WIAL and the advancement of the Action Learning profession. Contributions may include leadership and service, research and publications, international impact, development of WIAL programs and standards, and significant contribution to the global WIAL community.",
+  ],
+} as const;
 
 const VALIDITY = "Valid for 2 years";
 
@@ -170,7 +202,7 @@ export const certificationJourney: CertificationJourneyStep[] = [
     title: "Certified Action Learning Coach",
     trackKey: "calc",
     prerequisites: "Foundations, in person or as e-learning.",
-    time: "E-learning, a live CALC workshop, 5 WIAL Talk scenarios, and two 90-minute coached sessions.",
+    time: "A four-day certification program and a live coaching assessment.",
     validity: `${VALIDITY}. Renew with coaching hours and one WIAL activity.`,
   },
   {
@@ -178,7 +210,7 @@ export const certificationJourney: CertificationJourneyStep[] = [
     title: "Professional Action Learning Coach",
     trackKey: "palc",
     prerequisites: "A current CALC certification.",
-    time: "100+ hours of Action Learning experience (50+ coaching) and one long-term project.",
+    time: "A four-day certification program, 100+ documented coaching hours, and a live coaching assessment.",
     validity: `${VALIDITY}. Renew with coaching hours, two WIAL activities, and leading one program.`,
   },
   {
@@ -186,7 +218,7 @@ export const certificationJourney: CertificationJourneyStep[] = [
     title: "Master Action Learning Coach",
     trackKey: "malc",
     prerequisites: "A current PALC certification.",
-    time: "500+ hours of experience, plus publishing and presenting on Action Learning.",
+    time: "500+ coaching hours, 20+ hours with a WIAL Mentor Coach, three recorded sessions, and the Master Coach Credentialing Examination.",
     validity: `${VALIDITY}. Renew with coaching hours, four WIAL activities, mentoring, and publishing.`,
   },
 ];
@@ -219,7 +251,7 @@ export const certificationFindTraining = {
   id: "find-training",
   title: "Find training in your country",
   intro:
-    "Certification courses are run by WIAL affiliates. Choose your country to see the local affiliate and its upcoming courses.",
+    "Public CALC and PALC certification programs are delivered exclusively through WIAL Affiliates. Choose your country to see the local affiliate and its upcoming courses.",
   missingCountry: "Don't see your country?",
   coachHref: "/become-a-coach",
   coachLabel: "Tell us where you are",
@@ -233,24 +265,24 @@ export const certificationWhy = {
   id: "why",
   title: "Why get certified?",
   paragraphs: [
-    "Research shows that a trained Action Learning coach is a key success factor for Action Learning programs. More organizations now want those programs led by a Certified Action Learning Coach (CALC).",
-    "A WIAL certification also strengthens a professional's career and their value to the organization. There are three levels, each with more education and practice behind it.",
+    "A trained Action Learning coach can strengthen the quality of Action Learning practice. WIAL coaching certifications recognize progressively higher levels of demonstrated coaching competence.",
+    "The pathway includes three coaching certifications: Certified Action Learning Coach (CALC), Professional Action Learning Coach (PALC) and Master Action Learning Coach (MALC).",
   ],
   levels: [
     {
       level: "CALC",
       title: "Certified Action Learning Coach",
-      body: "CALCs can coach Action Learning sessions.",
+      body: "Recognizes foundational Action Learning coaching competence. This pathway includes a four-day certification program and a live coaching assessment.",
     },
     {
       level: "PALC",
       title: "Professional Action Learning Coach",
-      body: "PALCs have 100+ hours of coaching experience and can lead multiple Action Learning problems.",
+      body: "Recognizes advanced coaching competence. Candidates complete a four-day certification program, document at least 100 coaching hours and pass a live coaching assessment.",
     },
     {
       level: "MALC",
       title: "Master Action Learning Coach",
-      body: "MALCs are thought leaders who have published and contributed significantly to the Action Learning field.",
+      body: "Recognizes Master-level coaching competence. Candidates document at least 500 coaching hours, complete at least 20 hours with an approved WIAL Mentor Coach, submit three recorded coaching sessions for independent assessment and pass the WIAL Master Coach Credentialing Examination.",
     },
   ],
 } as const;

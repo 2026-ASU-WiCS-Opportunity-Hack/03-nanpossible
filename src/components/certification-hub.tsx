@@ -7,11 +7,13 @@ import { trackEvent } from "@/lib/analytics";
 import {
   certificationBecomeACoach,
   certificationCalcCourses,
+  certificationFellow,
   certificationFindTraining,
   certificationFoundations,
   certificationHero,
   certificationInHouse,
   certificationPrograms,
+  certificationQualifications,
   certificationJourney,
   certificationTracks,
   certificationWhatYouGet,
@@ -361,8 +363,9 @@ function PathwaySection() {
     <div id="progression" className="scroll-mt-20">
       <h2 className="text-2xl font-bold">Your path to certification</h2>
       <p className="mt-1 max-w-3xl text-sm text-foreground/70">
-        Four steps, each building on the one before. Select a certification
-        level to see its full eligibility and requirements.
+        Foundations comes first, then three coaching certification levels
+        build progressively from CALC to PALC to MALC. Select a level to review
+        its training, experience and assessment requirements.
       </p>
       <ol className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
         {certificationJourney.map((step, index) => {
@@ -411,6 +414,47 @@ function PathwaySection() {
           <TrackDetail track={active} />
         </div>
       )}
+    </div>
+  );
+}
+
+function QualificationsSection() {
+  // Plain subheadings, not cards: nothing here is clickable.
+  const content = certificationQualifications;
+  return (
+    <div id={content.id} className="scroll-mt-20">
+      <h2 className="text-2xl font-bold">{content.title}</h2>
+      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-foreground/70">
+        {content.intro}
+      </p>
+      <dl className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+        {content.items.map((item) => (
+          <div className="border-l-2 border-teal-deep/30 pl-4" key={item.title}>
+            <dt className="text-base font-semibold text-teal-deep">{item.title}</dt>
+            <dd className="mt-1 text-sm leading-relaxed text-foreground/75">
+              {item.body}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-5 max-w-3xl text-sm leading-relaxed text-foreground/70">
+        {content.deliveryNote}
+      </p>
+    </div>
+  );
+}
+
+function FellowSection() {
+  const content = certificationFellow;
+  return (
+    <div id={content.id} className="scroll-mt-20">
+      <span className="eyebrow">{content.eyebrow}</span>
+      <h2 className="mt-2 text-2xl font-bold">{content.title}</h2>
+      <div className="mt-2 max-w-3xl space-y-2 text-sm leading-relaxed text-foreground/70">
+        {content.paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
     </div>
   );
 }
@@ -513,6 +557,10 @@ export function CertificationHubSections({
 
       {/* Numbered journey: Foundations → CALC → PALC → MALC */}
       <PathwaySection />
+
+      <QualificationsSection />
+
+      <FellowSection />
 
       <WhatYouGetSection />
 
