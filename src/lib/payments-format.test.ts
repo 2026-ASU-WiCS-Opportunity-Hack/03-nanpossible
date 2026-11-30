@@ -3,6 +3,7 @@ import {
   DONATION_FUNDS,
   describeStripeKey,
   donationFundBySource,
+  donationPresets,
   getDonationFund,
   formatMinorAmount,
   parseDonationAmount,
@@ -85,6 +86,28 @@ describe("donation funds", () => {
     expect(donationFundBySource("marquardt-legacy-donation")?.id).toBe("marquardt-legacy");
     expect(donationFundBySource("pay")).toBeNull();
     expect(donationFundBySource(null)).toBeNull();
+  });
+});
+
+describe("donation tiers", () => {
+  const betterWorld = getDonationFund("better-world");
+  const legacy = getDonationFund("marquardt-legacy");
+
+  it("offers the Better World Fund giving levels from $25 as its presets", () => {
+    expect(donationPresets(betterWorld)[0]).toBe(2500);
+    expect(donationPresets(betterWorld)).toHaveLength(8);
+    expect(betterWorld.tiers?.every((tier) => tier.title && tier.body)).toBe(true);
+  });
+
+  it("keeps the default presets for funds without giving levels", () => {
+    expect(donationPresets(legacy)).toContain(1000);
+  });
+
+  it("only accepts a preset that belongs to the fund", () => {
+    expect(parseDonationAmount("500000", "", donationPresets(betterWorld))).toBe(500000);
+    expect(parseDonationAmount("500000", "", donationPresets(legacy))).toBeNull();
+    expect(parseDonationAmount("1000", "", donationPresets(betterWorld))).toBeNull();
+    expect(parseDonationAmount("other", "10", donationPresets(betterWorld))).toBe(1000);
   });
 });
 

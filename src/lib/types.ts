@@ -288,9 +288,15 @@ export type ContentSection =
   | {
       type: "feature_grid";
       title: string;
+      /** Lead-in paragraph under the title. */
+      intro?: string;
       items: FeatureItem[];
       /** Plain cards: no hover lift/border and item eyebrows are ignored. */
       flat?: boolean;
+      /** Show this many cards; the rest open from a "Read more" button. */
+      collapseAfter?: number;
+      /** One button under the grid. */
+      cta?: { label: string; href: string };
     }
   | {
       type: "timeline";

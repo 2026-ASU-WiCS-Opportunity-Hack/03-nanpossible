@@ -5,7 +5,7 @@ import { useFormStatus } from "react-dom";
 import { beginDonationEvent, trackEvent } from "@/lib/analytics";
 import {
   DONATION_COMMENT_MAX,
-  DONATION_PRESETS_MINOR,
+  donationPresets,
   formatMinorAmount,
   getDonationFund,
   parseDonationAmount,
@@ -27,7 +27,9 @@ export function DonationForm({ fundId }: { fundId: DonationFund["id"] }) {
   const [customAmount, setCustomAmount] = useState("");
   const [comment, setComment] = useState("");
 
-  const amount = parseDonationAmount(preset, customAmount);
+  const fund = getDonationFund(fundId);
+  const presets = donationPresets(fund);
+  const amount = parseDonationAmount(preset, customAmount, presets);
   const total = amount !== null ? formatMinorAmount(amount, "usd") : null;
 
   return (
@@ -36,36 +38,71 @@ export function DonationForm({ fundId }: { fundId: DonationFund["id"] }) {
       className="site-panel rounded-[2rem] p-6 md:p-8"
       onSubmit={() => {
         if (amount !== null) {
-          trackEvent(beginDonationEvent(amount, getDonationFund(fundId)));
+          trackEvent(beginDonationEvent(amount, fund));
         }
       }}
     >
       <input name="fund" type="hidden" value={fundId} />
       <h2 className="section-title text-teal-deep">Choose an amount</h2>
-      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {DONATION_PRESETS_MINOR.map((minor) => (
-          <label className="coach-checkbox justify-center text-center" key={minor}>
+      {fund.tiers ? (
+        // Giving levels: each amount says what it funds.
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          {fund.tiers.map((tier) => (
+            <label className="coach-checkbox items-start" key={tier.amountMinor}>
+              <input
+                checked={preset === String(tier.amountMinor)}
+                className="mt-1"
+                name="preset"
+                onChange={() => setPreset(String(tier.amountMinor))}
+                type="radio"
+                value={tier.amountMinor}
+              />
+              <span>
+                <span className="block font-semibold text-teal-deep">
+                  {formatMinorAmount(tier.amountMinor, "usd")} · {tier.title}
+                </span>
+                <span className="mt-1 block text-sm leading-6 text-foreground/70">{tier.body}</span>
+              </span>
+            </label>
+          ))}
+          <label className="coach-checkbox items-start">
             <input
-              checked={preset === String(minor)}
+              checked={preset === "other"}
+              className="mt-1"
               name="preset"
-              onChange={() => setPreset(String(minor))}
+              onChange={() => setPreset("other")}
               type="radio"
-              value={minor}
+              value="other"
             />
-            {formatMinorAmount(minor, "usd")}
+            <span className="font-semibold text-teal-deep">Other amount</span>
           </label>
-        ))}
-        <label className="coach-checkbox justify-center text-center">
-          <input
-            checked={preset === "other"}
-            name="preset"
-            onChange={() => setPreset("other")}
-            type="radio"
-            value="other"
-          />
-          Other
-        </label>
-      </div>
+        </div>
+      ) : (
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {presets.map((minor) => (
+            <label className="coach-checkbox justify-center text-center" key={minor}>
+              <input
+                checked={preset === String(minor)}
+                name="preset"
+                onChange={() => setPreset(String(minor))}
+                type="radio"
+                value={minor}
+              />
+              {formatMinorAmount(minor, "usd")}
+            </label>
+          ))}
+          <label className="coach-checkbox justify-center text-center">
+            <input
+              checked={preset === "other"}
+              name="preset"
+              onChange={() => setPreset("other")}
+              type="radio"
+              value="other"
+            />
+            Other
+          </label>
+        </div>
+      )}
 
       {preset === "other" ? (
         <label className="field-shell mt-4">

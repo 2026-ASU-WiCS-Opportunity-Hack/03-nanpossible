@@ -8,6 +8,7 @@ import { resolveTestimonials } from "@/lib/testimonials";
 import type {
   ContentPageRecord,
   ContentSection,
+  FeatureItem,
   SiteContext,
   TestimonialItem,
 } from "@/lib/types";
@@ -48,58 +49,97 @@ export function renderSection(section: ContentSection, context: RenderSectionCon
           </div>
         </section>
       );
-    case "feature_grid":
+    case "feature_grid": {
+      const renderCard = (item: FeatureItem) => {
+        const isLink = Boolean(item.href && item.label);
+        return (
+          <article
+            className={`feature-card flex flex-col rounded-[1.5rem]${isLink ? "" : " feature-card--flat"}`}
+            key={item.title}
+          >
+            {item.image ? (
+              <div className="mb-4 overflow-hidden rounded-[1rem] border border-line bg-white/70">
+                <img
+                  alt={item.imageAlt ?? ""}
+                  className="h-48 w-full object-contain p-3"
+                  loading="lazy"
+                  src={item.image}
+                />
+              </div>
+            ) : null}
+            {item.eyebrow && !section.flat ? (
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-green">
+                {item.eyebrow}
+              </p>
+            ) : null}
+            <h3>{item.title}</h3>
+            <p className="mt-3">{item.body}</p>
+            {item.href && item.label ? (
+              <TrackedLink
+                className="mt-auto inline-flex pt-5 font-semibold text-teal"
+                event={{
+                  name: "cta_click",
+                  params: {
+                    cta_label: item.label,
+                    cta_location: "feature_grid",
+                    cta_destination: item.href,
+                    outbound: isOutboundHref(item.href),
+                  },
+                }}
+                href={item.href}
+              >
+                {item.label}
+              </TrackedLink>
+            ) : null}
+          </article>
+        );
+      };
+      const limit =
+        section.collapseAfter && section.collapseAfter < section.items.length
+          ? section.collapseAfter
+          : section.items.length;
+      const shown = section.items.slice(0, limit);
+      const hidden = section.items.slice(limit);
       return (
         <section className="section-stack" key={section.title}>
           <h2 className="section-title text-teal-deep">{section.title}</h2>
-          <div className="feature-grid">
-            {section.items.map((item) => {
-              const isLink = Boolean(item.href && item.label);
-              return (
-              <article
-                className={`feature-card flex flex-col rounded-[1.5rem]${isLink ? "" : " feature-card--flat"}`}
-                key={item.title}
+          {section.intro ? (
+            <div className="section-copy">
+              <p>{section.intro}</p>
+            </div>
+          ) : null}
+          <div className="feature-grid">{shown.map(renderCard)}</div>
+          {hidden.length ? (
+            // Native disclosure: works without JavaScript, and the hidden cards stay in the page for search.
+            <details className="feature-grid-more">
+              <summary className="button-link secondary">
+                Read more ({hidden.length} more)
+              </summary>
+              <div className="feature-grid">{hidden.map(renderCard)}</div>
+            </details>
+          ) : null}
+          {section.cta ? (
+            <div>
+              <TrackedLink
+                className="button-link primary"
+                event={{
+                  name: "cta_click",
+                  params: {
+                    cta_label: section.cta.label,
+                    cta_location: "feature_grid",
+                    cta_destination: section.cta.href,
+                    outbound: isOutboundHref(section.cta.href),
+                  },
+                }}
+                href={section.cta.href}
               >
-                {item.image ? (
-                  <div className="mb-4 overflow-hidden rounded-[1rem] border border-line bg-white/70">
-                    <img
-                      alt={item.imageAlt ?? ""}
-                      className="h-48 w-full object-contain p-3"
-                      loading="lazy"
-                      src={item.image}
-                    />
-                  </div>
-                ) : null}
-                {item.eyebrow && !section.flat ? (
-                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-green">
-                    {item.eyebrow}
-                  </p>
-                ) : null}
-                <h3>{item.title}</h3>
-                <p className="mt-3">{item.body}</p>
-                {item.href && item.label ? (
-                  <TrackedLink
-                    className="mt-auto inline-flex pt-5 font-semibold text-teal"
-                    event={{
-                      name: "cta_click",
-                      params: {
-                        cta_label: item.label,
-                        cta_location: "feature_grid",
-                        cta_destination: item.href,
-                        outbound: isOutboundHref(item.href),
-                      },
-                    }}
-                    href={item.href}
-                  >
-                    {item.label}
-                  </TrackedLink>
-                ) : null}
-              </article>
-              );
-            })}
-          </div>
+                {section.cta.label}
+              </TrackedLink>
+            </div>
+          ) : null}
         </section>
       );
+    }
     case "timeline":
       return (
         <section className="section-stack" key={section.title}>

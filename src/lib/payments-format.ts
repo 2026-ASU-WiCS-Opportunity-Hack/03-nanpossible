@@ -73,7 +73,19 @@ export type DonationFund = {
   donatePath: string;
   backHref: string;
   backLabel: string;
+  /**
+   * Giving levels shown in the donation form with what each one funds. When
+   * set they replace `DONATION_PRESETS_MINOR` as this fund's preset amounts.
+   */
+  tiers?: DonationTier[];
 };
+
+export type DonationTier = { amountMinor: number; title: string; body: string };
+
+/** The preset amounts a fund's donation form offers. */
+export function donationPresets(fund: DonationFund): number[] {
+  return fund.tiers?.map((tier) => tier.amountMinor) ?? DONATION_PRESETS_MINOR;
+}
 
 export const DONATION_FUNDS: DonationFund[] = [
   {
@@ -83,13 +95,24 @@ export const DONATION_FUNDS: DonationFund[] = [
     summary:
       "Give directly to the fund that brings Action Learning to community organizations.",
     intro:
-      "Every contribution is multiplied through pro bono coaching and in-kind support — and goes directly to bringing Action Learning to community organizations.",
+      "Every dollar contributed to the Better World Fund is multiplied 100-fold through the impact of Action Learning itself, the reduced fees and pro bono services contributed by WIAL coaches, and the in-kind contributions of participating organizations.",
     productName: "WIAL Better World Fund donation",
     productDescription:
       "Donation to the WIAL Better World Fund, bringing Action Learning to community organizations.",
     donatePath: "/better-world/donate",
     backHref: "/better-world",
     backLabel: "Back to the Better World Fund",
+    // Moved here from the tier grid on /better-world (#177).
+    tiers: [
+      { amountMinor: 2500, title: "Coach learning package", body: "Provides the learning package for training one Action Learning coach." },
+      { amountMinor: 5000, title: "Two coach learning packages", body: "Provides learning packages for training two Action Learning coaches." },
+      { amountMinor: 10000, title: "Partial training scholarship", body: "A partial scholarship toward four days of Action Learning training." },
+      { amountMinor: 25000, title: "Conference scholarship", body: "Sends one community leader to the WIAL Global Conference." },
+      { amountMinor: 50000, title: "Full training scholarship", body: "A full scholarship covering four days of Action Learning training." },
+      { amountMinor: 100000, title: "Team scholarship", body: "A full scholarship for training an entire Action Learning team." },
+      { amountMinor: 200000, title: "Named four-day program", body: "Funds a four-day Action Learning program designated in the donor's name." },
+      { amountMinor: 500000, title: "Community or national program", body: "Funds an Action Learning program serving an entire community or national organization." },
+    ],
   },
   {
     id: "marquardt-legacy",
@@ -119,12 +142,16 @@ export function donationFundBySource(source: string | null | undefined): Donatio
 
 /**
  * Resolve a donor-chosen amount into minor units. `preset` is either one of
- * `DONATION_PRESETS_MINOR` (as a string) or `"other"`, in which case `custom`
+ * `presets` (as a string; pass `donationPresets(fund)`) or `"other"`, in which case `custom`
  * is parsed as a free-entry USD amount. Returns null when the selection is
  * missing, unparsable, or outside the donation bounds.
  */
-export function parseDonationAmount(preset: string, custom: string): number | null {
-  const presetMinor = DONATION_PRESETS_MINOR.find((minor) => String(minor) === preset);
+export function parseDonationAmount(
+  preset: string,
+  custom: string,
+  presets: number[] = DONATION_PRESETS_MINOR,
+): number | null {
+  const presetMinor = presets.find((minor) => String(minor) === preset);
   if (presetMinor !== undefined) {
     return presetMinor;
   }

@@ -403,6 +403,20 @@ html.cursor-large * {
   gap: 1rem;
 }
 
+/* "Read more" disclosure under a collapsed feature grid: the button gives way to the cards once opened. */
+.feature-grid-more > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.feature-grid-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.feature-grid-more[open] > summary {
+  display: none;
+}
+
 .feature-card {
   border: 1px solid var(--line);
   background: var(--surface-strong);
