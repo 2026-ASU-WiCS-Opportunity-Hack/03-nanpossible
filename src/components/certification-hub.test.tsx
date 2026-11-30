@@ -22,9 +22,20 @@ describe("CertificationHubSections", () => {
     expect(html).toContain("Why get certified?");
     expect(html).toContain("trained Action Learning coach");
     // #143: the three levels are plain subheadings with Mark's one-line descriptions.
-    expect(html).toContain("CALCs can coach Action Learning sessions.");
-    expect(html).toContain("100+ hours of coaching experience");
-    expect(html).toContain("published and contributed significantly");
+    expect(html).toContain("Recognizes foundational Action Learning coaching competence.");
+    expect(html).toContain("document at least 100 coaching hours");
+    expect(html).toContain("WIAL Master Coach Credentialing Examination");
+    // Approved credential framework (#179): thought leadership is no longer a MALC requirement.
+    expect(html).not.toContain("published and contributed significantly");
+    expect(html).not.toMatch(/proposed/i);
+
+    expect(html).toContain('id="qualifications"');
+    expect(html).toContain("WIAL Mentor Coach");
+    expect(html).toContain("WIAL Certified Trainer");
+    expect(html).toContain("belongs to WIAL Affiliates");
+    expect(html).toContain('id="global-fellow"');
+    expect(html).toContain("WIAL Global Fellow");
+    expect(html).toContain("highest honorary distinction");
 
     expect(html).toContain('id="progression"');
     expect(html).toContain("Your path to certification");
@@ -161,8 +172,8 @@ describe("certification coach journey (#160)", () => {
       expect(steps).toContain(step.validity);
     }
     expect(steps).toContain("2 days");
-    expect(steps).toContain("100+ hours");
-    expect(steps).toContain("500+ hours");
+    expect(steps).toContain("100+ documented coaching hours");
+    expect(steps).toContain("500+ coaching hours");
     expect(steps.match(/Validity and renewal/g)).toHaveLength(4);
     // Level anchors used by the chatbot and old links still exist.
     for (const anchor of ["calc", "palc", "malc"]) {

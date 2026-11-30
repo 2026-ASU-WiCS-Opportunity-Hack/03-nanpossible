@@ -16,6 +16,20 @@ describe("certification hub data", () => {
     ]);
   });
 
+  it("exposes the professional qualifications and the honorary distinction (#179)", () => {
+    const content = getCertificationHubContent();
+
+    expect(content.qualifications.items.map((item) => item.title)).toEqual([
+      "WIAL Mentor Coach",
+      "WIAL Certified Trainer",
+    ]);
+    expect(content.fellow.title).toBe("WIAL Global Fellow");
+    // MALC is a coaching certification; publishing moved to the Global Fellow distinction.
+    const malc = content.tracks.find((track) => track.key === "malc");
+    expect(JSON.stringify(malc)).not.toMatch(/publish/i);
+    expect(JSON.stringify(content.qualifications)).not.toContain("SALC");
+  });
+
   it("provides document placeholders (documents removed per issue requirements)", () => {
     // Documents have been removed per issue requirements.
     // The getTrackDocuments function returns null for all document fields.

@@ -85,7 +85,7 @@ export function buildSiteAssistantContext() {
     `Contact page summary: ${contact?.bodyRichtext.heroIntro ?? ""}`,
     SALC_RETIRED_NOTE,
     "Direct contact: info@wial.org | P.O. Box 7601 #83791, Washington, DC 20044",
-    "Certification hub anchors: /certification#calc, #palc, #malc, #progression (numbered steps), #what-you-get, #find-training (affiliates by country), #why, #become-a-coach, #programs, #foundations, #calc-courses, #in-house (teaser; full page at /certification/in-house-programs)",
+    "Certification hub anchors: /certification#calc, #palc, #malc, #progression (numbered steps), #qualifications (Mentor Coach, Certified Trainer), #global-fellow, #what-you-get, #find-training (affiliates by country), #why, #become-a-coach, #programs, #foundations, #calc-courses, #in-house (teaser; full page at /certification/in-house-programs)",
     [
       `Who gets certified: ${certification.becomeACoach.intro.join(" ")}`,
       `Industries: ${certification.becomeACoach.industries.join(" | ")}`,
@@ -121,6 +121,20 @@ export function buildSiteAssistantContext() {
       `A badge shows: ${certification.badging.shows.join(" | ")}`,
       certification.badging.claimNote,
       "Badges are not described on the public site; for badge questions point visitors to /contact.",
+    ].join("\n"),
+    [
+      `Professional qualifications (not coaching certifications): ${certification.qualifications.intro}`,
+      certification.qualifications.items
+        .map((item) => `${item.title}: ${item.body}`)
+        .join(" | "),
+      certification.qualifications.deliveryNote,
+      "Public CALC and PALC certification programs are delivered exclusively through WIAL Affiliates.",
+      "Professional qualifications details: /certification#qualifications",
+    ].join("\n"),
+    [
+      `${certification.fellow.title} (honorary recognition): ${certification.fellow.paragraphs.join(" ")}`,
+      "Publishing, presenting and thought leadership are no longer MALC requirements; that contribution is recognized through the WIAL Global Fellow distinction.",
+      "WIAL Global Fellow details: /certification#global-fellow",
     ].join("\n"),
     trackSummaries,
   ].join("\n\n");
