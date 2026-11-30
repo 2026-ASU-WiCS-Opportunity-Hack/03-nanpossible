@@ -5,7 +5,7 @@ import { BetterWorldApplicationForm } from "./BetterWorldApplicationForm";
 export const metadata: Metadata = {
   title: "Apply for Better World Fund support",
   description:
-    "Nominate your community organization for WIAL Better World Fund support — pro bono Action Learning coaching and grant assistance.",
+    "Apply for WIAL Better World Fund support, or nominate a community organization: pro bono Action Learning coaching, coach certification and grant assistance.",
 };
 
 export default function BetterWorldNominatePage() {
@@ -14,8 +14,14 @@ export default function BetterWorldNominatePage() {
       <h1 className="text-3xl font-bold mb-4">Apply for Better World Fund support</h1>
       <p className="text-gray-600 mb-4">
         The WIAL Better World Fund provides Action Learning coaching and grant support to
-        community-based organizations around the world. Tell us about your organization and the
-        need you are facing, and the Better World Fund committee will follow up.
+        community-based organizations around the world. Tell us about your organization, or one
+        you would like to nominate, and the need it is facing. The Better World Fund committee will
+        follow up.
+      </p>
+      <p className="text-gray-600 mb-4">
+        Applicants are non-profit, educational, or community-based organizations with a strong
+        social purpose and a clear, pressing challenge to work on. We are only able to fund
+        non-governmental, non-religious organizations.
       </p>
       <p className="text-gray-600 text-sm mb-8">
         Learn more about the fund and see past projects on the{" "}

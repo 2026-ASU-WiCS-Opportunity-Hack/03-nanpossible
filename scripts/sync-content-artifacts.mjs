@@ -49,7 +49,9 @@ function renderSection(section) {
       ].join("");
     case "feature_grid":
       return [
-        `<section><h2>${escapeHtml(section.title)}</h2><div>`,
+        `<section><h2>${escapeHtml(section.title)}</h2>`,
+        ...(section.intro ? [`<p>${escapeHtml(section.intro)}</p>`] : []),
+        "<div>",
         ...section.items.map(
           (item) =>
             `<article><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.body)}</p></article>`,

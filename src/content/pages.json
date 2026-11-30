@@ -923,11 +923,33 @@
     "metrics": [],
     "sections": [
       {
+        "type": "feature_grid",
+        "title": "Apply for a Better World Fund grant today!",
+        "intro": "Purpose-led organizations are invited to apply for grant funding or pro bono support from the WIAL Better World Fund to help address real and urgent business challenges through Action Learning coaching and certification. Applicants must fit the following criteria:",
+        "flat": true,
+        "items": [
+          { "title": "Inclusive, with a strong social purpose", "body": "A non-profit, educational, or community-based organization that is inclusive and has a strong social purpose. Please note that we are only able to fund non-governmental, non-religious organizations." },
+          { "title": "A clear and pressing challenge", "body": "The organization has a clear and pressing business challenge it hopes to address through Action Learning." },
+          { "title": "Reputation and impact", "body": "The organization has a positive reputation and demonstrable impact on society." }
+        ]
+      },
+      {
+        "type": "feature_grid",
+        "title": "Better World Fund pro bono support & grants",
+        "intro": "Organizations may apply for the following services. We also offer other funding for leaders and researchers.",
+        "items": [
+          { "eyebrow": "Pro bono service", "title": "Pro bono Action Learning coaching", "body": "For organizations with a real, urgent, and complex problem that can be addressed through the collaborative effort of the team, or looking for a way to create a culture of learning that highlights the organization's competency framework and values." },
+          { "eyebrow": "Pro bono service", "title": "Pro bono Action Learning coach certification", "body": "For organizations that would like to have a Certified Action Learning Coach within the organization." },
+          { "eyebrow": "Other funding", "title": "Conference scholarship", "body": "Leaders of purpose-led organizations may also apply for a scholarship to attend the annual WIAL Global Conference.", "href": "/contact", "label": "Contact us to learn more" },
+          { "eyebrow": "Other funding", "title": "Research funding", "body": "We also consider funding research on Action Learning that helps further the field and informs the Action Learning community.", "href": "/contact", "label": "Contact us about research funding" }
+        ],
+        "cta": { "label": "Apply for support", "href": "/better-world/nominate" }
+      },
+      {
         "type": "prose",
-        "title": "Together we can make a difference",
+        "title": "Donate",
         "paragraphs": [
-          "The Better World Fund delivers Action Learning coaching and grant support to community-based organizations around the world — nonprofits, social enterprises, and public agencies working on problems that matter.",
-          "Every dollar contributed to the Better World Fund is multiplied 100-fold through:"
+          "Together we can make a difference: every dollar contributed to the Better World Fund is multiplied 100-fold through:"
         ],
         "bullets": [
           "The powerful impact of Action Learning itself",
@@ -936,30 +958,16 @@
         ]
       },
       {
-        "type": "feature_grid",
-        "title": "How your contribution helps",
-        "items": [
-          { "eyebrow": "$25", "title": "Coach learning package", "body": "Provides the learning package for training one Action Learning coach." },
-          { "eyebrow": "$50", "title": "Two coach learning packages", "body": "Provides learning packages for training two Action Learning coaches." },
-          { "eyebrow": "$100", "title": "Partial training scholarship", "body": "A partial scholarship toward four days of Action Learning training." },
-          { "eyebrow": "$250", "title": "Conference scholarship", "body": "Sends one community leader to the WIAL Global Conference." },
-          { "eyebrow": "$500", "title": "Full training scholarship", "body": "A full scholarship covering four days of Action Learning training." },
-          { "eyebrow": "$1,000", "title": "Team scholarship", "body": "A full scholarship for training an entire Action Learning team." },
-          { "eyebrow": "$2,000", "title": "Named four-day program", "body": "Funds a four-day Action Learning program designated in the donor's name." },
-          { "eyebrow": "$5,000", "title": "Community or national program", "body": "Funds an Action Learning program serving an entire community or national organization." }
-        ]
-      },
-      {
-        "type": "prose",
-        "title": "WIAL Gives Back",
-        "paragraphs": [
-          "WIAL believes Action Learning is a great way to develop individuals, teams, and organizations — and to create a better world. Through WIAL Gives Back, Action Learning coaches around the world offer their coaching skills pro bono to organizations in need of help.",
-          "From May 2020 until April 2021, WIAL matched volunteer coaches with organizations, large and small, working to emerge from the COVID-19 pandemic stronger and more resilient. The projects below grew out of that initiative and the Better World Fund's ongoing work."
-        ]
+        "type": "cta",
+        "title": "Contribute for as low as $25",
+        "body": "Help us bring breakthrough problem solving to communities and purpose-led organizations. Choose a giving level, or any amount, on the donation form.",
+        "href": "/better-world/donate",
+        "label": "Donate"
       },
       {
         "type": "feature_grid",
         "title": "Better World stories",
+        "collapseAfter": 6,
         "items": [
           { "eyebrow": "Global", "title": "International Federation of Red Cross", "body": "WIAL and IFRC leaders share the stories, successes, and future hopes of their Action Learning partnership.", "href": "/better-world/ifrc-partnership", "label": "Read the story" },
           { "eyebrow": "Thailand", "title": "Hospital Administration Association", "body": "Hospital administrators used Action Learning to address complex problems in healthcare management.", "href": "/better-world/thailand-hospital-administration", "label": "Read the story" },
@@ -992,18 +1000,12 @@
         ]
       },
       {
-        "type": "cta",
-        "title": "Donate to the Better World Fund",
-        "body": "Every contribution is multiplied through pro bono coaching and in-kind support — and goes directly to bringing Action Learning to community organizations.",
-        "href": "/better-world/donate",
-        "label": "Donate"
-      },
-      {
-        "type": "cta",
-        "title": "Nominate an organization",
-        "body": "Know a community organization that could benefit from Action Learning? Apply for Better World Fund support.",
-        "href": "/better-world/nominate",
-        "label": "Nominate"
+        "type": "prose",
+        "title": "WIAL Gives Back",
+        "paragraphs": [
+          "WIAL believes Action Learning is a great way to develop individuals, teams, and organizations — and to create a better world. Through WIAL Gives Back, Action Learning coaches around the world offer their coaching skills pro bono to organizations in need of help.",
+          "From May 2020 until April 2021, WIAL matched volunteer coaches with organizations, large and small, working to emerge from the COVID-19 pandemic stronger and more resilient. Many of the stories above grew out of that initiative and the Better World Fund's ongoing work."
+        ]
       },
       {
         "type": "cta",
@@ -1015,7 +1017,7 @@
     ]
   },
   "seo": {
-    "description": "The WIAL Better World Fund provides Action Learning coaching and grant support to community-based organizations around the world.",
+    "description": "Apply for a WIAL Better World Fund grant or pro bono Action Learning support, donate to the fund, and read stories from community organizations around the world.",
     "sourceUrl": "https://wial.org/better-world-fund/",
     "sourceStatus": "migrated-from-wial",
     "sourceNotes": "Consolidated from wial.org better-world-fund, wial-gives-back, and projects (story summaries) per the crawler sheet's 'links on the About page' instruction. The Nominate CTA and all eight Better World story cards are now internal (#123): the application form is rebuilt at /better-world/nominate (better_world_applications table), and each story is its own content page at better-world/<slug> with photos vendored to public/better-world/stories/. The Donate CTA now opens /better-world/donate (#127): the donor picks a preset or enters a custom amount, and the server creates a Stripe Checkout Session with an inline price for that exact amount."
