@@ -64,7 +64,7 @@ export default async function PayPage({ searchParams }: PayPageProps) {
   return (
     <div className="page-frame">
       <div className="site-shell">
-        <div className="hero-grid">
+        <div className="hero-grid hero-grid--single">
           <section className="site-panel hero-panel-warm rounded-[2rem] p-7 md:p-10">
             <div className="space-y-5">
               <span className="eyebrow">Global WIAL</span>
@@ -85,34 +85,6 @@ export default async function PayPage({ searchParams }: PayPageProps) {
               </div>
             </div>
           </section>
-
-          <aside className="site-panel rounded-[2rem] p-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground/55">
-              At a glance
-            </p>
-            <div className="mt-4 grid gap-3">
-              <article className="metric-card rounded-[1.35rem]">
-                <p className="metric-value text-teal-deep">Stripe</p>
-                <p className="mt-2 text-sm font-semibold uppercase tracking-[0.14em] text-foreground/60">
-                  Secure checkout
-                </p>
-              </article>
-              <article className="metric-card rounded-[1.35rem]">
-                <p className="metric-value text-teal-deep">Email</p>
-                <p className="mt-2 text-sm font-semibold uppercase tracking-[0.14em] text-foreground/60">
-                  Receipt delivery
-                </p>
-              </article>
-              <article className="metric-card rounded-[1.35rem]">
-                <p className="metric-value text-teal-deep">
-                  {viewer ? "Signed in" : "Guest"}
-                </p>
-                <p className="mt-2 text-sm font-semibold uppercase tracking-[0.14em] text-foreground/60">
-                  {viewer ? "Saved to your account" : "No account needed"}
-                </p>
-              </article>
-            </div>
-          </aside>
         </div>
 
         <div className="mt-6 grid gap-5">
