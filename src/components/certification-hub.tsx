@@ -440,6 +440,20 @@ function QualificationsSection() {
       <p className="mt-5 max-w-3xl text-sm leading-relaxed text-foreground/70">
         {content.deliveryNote}
       </p>
+      <TrackedLink
+        className={`mt-3 inline-block text-sm ${linkClass}`}
+        event={{
+          name: "cta_click",
+          params: {
+            cta_label: content.contactLabel,
+            cta_location: "certification",
+            cta_destination: content.contactHref,
+          },
+        }}
+        href={content.contactHref}
+      >
+        {content.contactLabel}
+      </TrackedLink>
     </div>
   );
 }

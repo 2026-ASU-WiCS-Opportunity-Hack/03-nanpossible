@@ -23,6 +23,9 @@ describe("certification hub data", () => {
       "WIAL Mentor Coach",
       "WIAL Certified Trainer",
     ]);
+    // MALC requires 20 hours with a Mentor Coach, so the qualification covers all three levels.
+    expect(content.qualifications.items[0].body).toContain("CALC, PALC and MALC");
+    expect(content.qualifications.contactHref).toBe("/contact?about=Certification");
     expect(content.fellow.title).toBe("WIAL Global Fellow");
     // MALC is a coaching certification; publishing moved to the Global Fellow distinction.
     const malc = content.tracks.find((track) => track.key === "malc");

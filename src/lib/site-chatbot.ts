@@ -128,6 +128,7 @@ export function buildSiteAssistantContext() {
         .map((item) => `${item.title}: ${item.body}`)
         .join(" | "),
       certification.qualifications.deliveryNote,
+      "How to qualify as a WIAL Mentor Coach or WIAL Certified Trainer is not published; visitors should contact WIAL at /contact to learn how to qualify.",
       "Public CALC and PALC certification programs are delivered exclusively through WIAL Affiliates.",
       "Professional qualifications details: /certification#qualifications",
     ].join("\n"),
