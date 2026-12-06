@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import pages from "@/content/pages.json";
 import {
   certificationJourney,
+  certificationQualifications,
   certificationRecertificationRules,
 } from "@/content/certification-hub";
 import { FindTrainingGrid } from "./certification-find-training";
@@ -31,8 +32,12 @@ describe("CertificationHubSections", () => {
 
     expect(html).toContain('id="qualifications"');
     expect(html).toContain("WIAL Mentor Coach");
+    // WIAL's answer to Q4 (Dec 2026): Mentor Coaches support MALC candidates too.
+    expect(html).toContain("throughout the CALC, PALC and MALC certification pathways");
     expect(html).toContain("WIAL Certified Trainer");
     expect(html).toContain("belongs to WIAL Affiliates");
+    expect(html).toContain("Contact WIAL to learn how to qualify");
+    expect(html).toContain('href="/contact?about=Certification"');
     expect(html).toContain('id="global-fellow"');
     expect(html).toContain("WIAL Global Fellow");
     expect(html).toContain("highest honorary distinction");
@@ -129,6 +134,18 @@ describe("CertificationHubSections", () => {
     expect(titles).not.toContain("Top skills of tomorrow");
     expect(JSON.stringify(certificationPage?.bodyRichtext)).not.toMatch(/CALC [12]\b/);
 
+    // The fixture repeats the professional qualifications copy from certification-hub.ts.
+    const qualifications = certificationPage?.bodyRichtext.sections.find(
+      (section) => "title" in section && section.title === certificationQualifications.title,
+    );
+    const qualificationsText = JSON.stringify(qualifications);
+    for (const item of certificationQualifications.items) {
+      expect(qualificationsText).toContain(
+        `${item.title}: ${item.body.charAt(0).toLowerCase()}${item.body.slice(1)}`,
+      );
+    }
+    expect(qualificationsText).toContain(certificationQualifications.contactLabel);
+
     const microsoftQuote = certificationPage?.bodyRichtext.sections.find(
       (section) => section.type === "quote",
     );
@@ -150,7 +167,7 @@ describe("certification coach journey (#160)", () => {
     expect(html).toContain("Global Credential Hub");
     expect(html).not.toContain("Global certification hub");
     expect(html).toContain('href="#find-training"');
-    // No generic "Contact Us" CTA any more.
+    // No generic "Contact Us" CTA any more (the qualifications enquiry link carries a topic).
     expect(html).not.toContain("Contact Us");
     expect(html).not.toContain('href="/contact"');
     expect(html.match(/href="\/become-a-coach"/g)?.length).toBeGreaterThanOrEqual(3);

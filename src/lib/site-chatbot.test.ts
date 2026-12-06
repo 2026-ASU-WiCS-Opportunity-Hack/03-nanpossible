@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildFallbackAssistantReply } from "@/lib/site-chatbot";
+import { buildFallbackAssistantReply, buildSiteAssistantContext } from "@/lib/site-chatbot";
 
 describe("site chatbot fallback", () => {
   it("returns CALC application guidance for application questions", () => {
@@ -85,5 +85,12 @@ describe("site chatbot fallback", () => {
     expect(reply).toContain("/for-organizations");
     expect(reply).toContain("/certification#become-a-coach");
     expect(reply).toContain("/contact");
+  });
+
+  it("tells the assistant who a Mentor Coach supports and how to qualify (#179)", () => {
+    const context = buildSiteAssistantContext();
+
+    expect(context).toContain("throughout the CALC, PALC and MALC certification pathways");
+    expect(context).toContain("contact WIAL at /contact to learn how to qualify");
   });
 });

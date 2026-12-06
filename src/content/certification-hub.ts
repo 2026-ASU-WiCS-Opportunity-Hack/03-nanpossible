@@ -158,7 +158,7 @@ export const certificationQualifications = {
   items: [
     {
       title: "WIAL Mentor Coach",
-      body: "Recognizes professionals qualified to mentor and support coaches throughout the CALC and PALC certification pathways.",
+      body: "Recognizes professionals qualified to mentor and support coaches throughout the CALC, PALC and MALC certification pathways.",
     },
     {
       title: "WIAL Certified Trainer",
@@ -167,6 +167,9 @@ export const certificationQualifications = {
   ],
   deliveryNote:
     "WIAL Certified Trainers deliver certification programs within the Affiliate structure. Coaching credentials recognize an individual's coaching competence; authority to deliver public certification programs belongs to WIAL Affiliates.",
+  /** How to qualify is not published; WIAL answers enquiries (Option A on Q4, Dec 2026). */
+  contactHref: "/contact?about=Certification",
+  contactLabel: "Contact WIAL to learn how to qualify",
 } as const;
 
 export const certificationFellow = {
