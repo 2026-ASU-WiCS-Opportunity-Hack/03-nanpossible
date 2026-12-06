@@ -433,6 +433,15 @@ export const certificationInHouse = {
   /** One-paragraph teaser shown on the /certification hub (#143 moved the full copy to its own page). */
   teaser:
     "WIAL runs customized in-house certification programs for Action Learning coaches in the United States and internationally, and can staff large leadership development programs with certified, experienced coaches.",
+  /**
+   * Who arranges an in-house program (WIAL's answer to Q6, Dec 2026). Shown on the
+   * hub teaser and the in-house page; repeated in the pages.json entries for
+   * `certification` and `for-organizations` (keep in sync).
+   */
+  arrangedThrough:
+    "In-house programs are arranged through your local WIAL Affiliate, or through WIAL Global where there is no Affiliate.",
+  findAffiliateHref: "/certification#find-training",
+  findAffiliateLabel: "Find your local affiliate",
   pageTitle: "In-house Action Learning coach certification programs",
   metaDescription:
     "Bring WIAL Action Learning coach certification in-house: a customized six-day program for your organization, plus experienced certified coaches to staff large leadership development programs.",

@@ -112,7 +112,7 @@ export function buildSiteAssistantContext() {
       "CALC certification details: /certification#calc-courses",
     ].join("\n"),
     [
-      `In-house programs: ${certification.inHouse.intro.join(" ")}`,
+      `In-house programs: ${certification.inHouse.intro.join(" ")} ${certification.inHouse.arrangedThrough}`,
       `In-house quote: "${certification.inHouse.quote.quote}" — ${certification.inHouse.quote.attribution}`,
       "In-house details: /certification/in-house-programs or /contact",
     ].join("\n"),
@@ -183,6 +183,7 @@ export function buildFallbackAssistantReply(query: string) {
     return [
       inHouse.intro[0],
       inHouse.intro[2],
+      inHouse.arrangedThrough,
       `Learn more at \`/certification/in-house-programs\`, or contact WIAL at \`/contact\`.`,
     ].join("\n\n");
   }

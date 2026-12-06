@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import pages from "@/content/pages.json";
 import {
+  certificationInHouse,
   certificationJourney,
   certificationQualifications,
   certificationRecertificationRules,
@@ -238,6 +239,39 @@ describe("certification coach journey (#160)", () => {
     expect(html).toContain("/flags/pl.svg");
     expect(html).toContain('href="/become-a-coach"');
     expect(html).toContain('href="/become-an-affiliate"');
+  });
+});
+
+describe("who arranges an in-house program (WIAL's answer to Q6, Dec 2026)", () => {
+  const line = certificationInHouse.arrangedThrough;
+  const inHouseSection = (slug: string) =>
+    (pages as ContentPageRecord[])
+      .find((page) => page.slug === slug && page.chapterId === null)
+      ?.bodyRichtext.sections.find(
+        (section) => "title" in section && section.title === "In-house programs",
+      );
+
+  it("names the local affiliate, then WIAL Global", () => {
+    expect(line).toContain("local WIAL Affiliate");
+    expect(line).toContain("WIAL Global");
+  });
+
+  it("says so on the hub teaser and on the in-house page", () => {
+    expect(renderHub()).toContain(line);
+    const page = renderToStaticMarkup(<InHouseProgramsPage />);
+    expect(page).toContain(line);
+    expect(page).toContain('href="/certification#find-training"');
+  });
+
+  it.each(["certification", "for-organizations"])(
+    "keeps the %s fixture's in-house copy in step",
+    (slug) => {
+      expect(JSON.stringify(inHouseSection(slug))).toContain(line);
+    },
+  );
+
+  it("still describes six days of training", () => {
+    expect(certificationInHouse.intro[0]).toContain("six days");
   });
 });
 

@@ -72,6 +72,7 @@ describe("site chatbot fallback", () => {
     );
 
     expect(reply).toContain("six days");
+    expect(reply).toContain("arranged through your local WIAL Affiliate, or through WIAL Global");
     expect(reply).toContain("/certification/in-house-programs");
     expect(reply).toContain("/contact");
     expect(reply).not.toContain("wialportal.org");

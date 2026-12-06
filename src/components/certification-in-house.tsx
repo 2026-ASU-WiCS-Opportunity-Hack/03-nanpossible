@@ -28,6 +28,15 @@ export function InHouseProgramsPage() {
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-foreground/70">
             {content.intro[0]}
           </p>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-foreground/70">
+            {content.arrangedThrough}{" "}
+            <Link
+              href={content.findAffiliateHref}
+              className="font-semibold text-teal-deep underline decoration-gold/60 underline-offset-4"
+            >
+              {content.findAffiliateLabel}
+            </Link>
+          </p>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={content.image.src}
