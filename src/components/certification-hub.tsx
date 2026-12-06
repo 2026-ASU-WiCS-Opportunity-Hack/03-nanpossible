@@ -226,6 +226,9 @@ function InHouseSection() {
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-foreground/70">
         {certificationInHouse.teaser}
       </p>
+      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-foreground/70">
+        {certificationInHouse.arrangedThrough}
+      </p>
       <TrackedLink
         className="button-link secondary mt-4"
         event={{
