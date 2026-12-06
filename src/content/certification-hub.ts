@@ -22,7 +22,7 @@ type CertificationProgressionStep = {
 };
 
 export const certificationHero = {
-  eyebrow: "Global certification hub",
+  eyebrow: "Global Credential Hub",
   primaryCta: { href: "/become-a-coach", label: "Become a coach" },
   secondaryCta: { href: "#find-training", label: "Find training in your country" },
   title: "How to become a Certified Action Learning Coach",

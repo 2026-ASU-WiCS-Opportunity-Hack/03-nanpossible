@@ -146,6 +146,9 @@ describe("certification coach journey (#160)", () => {
     const html = renderHub();
 
     expect(html).toMatch(/<h1[^>]*>How to become a Certified Action Learning Coach<\/h1>/);
+    // WIAL's Dec 2026 decision: Tom's headline stays, under the "Global Credential Hub" label.
+    expect(html).toContain("Global Credential Hub");
+    expect(html).not.toContain("Global certification hub");
     expect(html).toContain('href="#find-training"');
     // No generic "Contact Us" CTA any more.
     expect(html).not.toContain("Contact Us");
